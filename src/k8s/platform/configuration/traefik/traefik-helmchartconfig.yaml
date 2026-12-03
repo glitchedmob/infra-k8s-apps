@@ -6,7 +6,7 @@ metadata:
 spec:
   valuesContent: |-
     image:
-      tag: "3.7.16"
+      tag: "v3.8.0"
     deployment:
       replicas: 3
       readinessPath: /healthz
@@ -216,7 +216,7 @@ spec:
       plugins:
         bouncer:
           moduleName: github.com/maxlerebourg/crowdsec-bouncer-traefik-plugin
-          version: v1.8.1
+          version: v1.8.2
     volumes:
       - name: crowdsec-bouncer-key
         mountPath: /etc/traefik/crowdsec
