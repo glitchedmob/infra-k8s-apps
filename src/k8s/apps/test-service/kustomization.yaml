@@ -7,3 +7,5 @@ resources:
   - service.yaml
   - middleware-https-redirect.yaml
   - ingress.yaml
+  - ../../platform/services/https-redirect-base
+  - httproute.yaml
