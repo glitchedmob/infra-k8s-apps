@@ -10,7 +10,12 @@ spec:
   source:
     chart: seaweedfs-operator
     repoURL: https://seaweedfs.github.io/seaweedfs-operator/
-    targetRevision: 0.1.47
+    targetRevision: 0.2.2
+    helm:
+      valuesObject:
+        watchNamespaces:
+          - seaweedfs
+          - observability
   destination:
     server: https://kubernetes.default.svc
     namespace: seaweedfs-operator
