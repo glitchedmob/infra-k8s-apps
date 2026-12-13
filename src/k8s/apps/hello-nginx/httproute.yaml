@@ -1,0 +1,20 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: hello-nginx
+spec:
+  parentRefs:
+    - name: traefik
+      namespace: kube-system
+  hostnames:
+    - hello-nginx.levizitting.com
+  rules:
+    - filters:
+        - type: ExtensionRef
+          extensionRef:
+            group: traefik.io
+            kind: Middleware
+            name: https-redirect
+      backendRefs:
+        - name: hello-nginx
+          port: 80
