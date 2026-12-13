@@ -4,7 +4,7 @@
     "config:recommended"
   ],
   "automerge": false,
-  "prConcurrentLimit": 2,
+  "prConcurrentLimit": 10,
   "argocd": {
     "managerFilePatterns": [
       "/^src\\/k8s\\/.*\\.ya?ml$/"
@@ -64,7 +64,7 @@
         "image:\\r?\\n[ \\t]+tag:[ \\t]*[\"\\']?(?<currentValue>[^\\s\"\\'#]+)"
       ],
       "datasourceTemplate": "docker",
-      "depNameTemplate": "traefik",
+      "depNameTemplate": "rancher/mirrored-library-traefik",
       "versioningTemplate": "docker"
     },
     {
@@ -149,24 +149,21 @@
       "versioning": "regex:^v?(?<major>\\d+)\\.(?<minor>\\d+)\\.(?<patch>\\d+)-ls(?<build>\\d+)$"
     },
     {
-      "description": "Group routine changes by function; major upgrades remain separate.",
-      "matchUpdateTypes": [
-        "minor",
-        "patch",
-        "pin",
-        "digest"
+      "description": "Default to individual updates unless a rule below groups them.",
+      "matchPackageNames": [
+        "*"
       ],
-      "groupName": "cluster platform"
+      "groupName": null
     },
     {
-      "matchFileNames": [
-        "src/k8s/bootstrap/operators/base/{cnpg,k8up,kubeblocks-crds,longhorn,mariadb-operator-crds,percona-mongodb-crds,seaweedfs-operator}.yaml",
-        "src/k8s/bootstrap/operators/dependent/{db-operator,kubeblocks,mariadb-operator,percona-mongodb}.yaml",
-        "src/k8s/platform/argo-workflows.yaml",
-        "src/k8s/platform/seaweedfs*.yaml",
-        "src/k8s/platform/storage/**",
-        "src/k8s/platform/configuration/cnpg/**",
-        "src/k8s/platform/services/{argo-workflows,backup-base}/**"
+      "matchDepNames": [
+        "cert-manager",
+        "external-secrets",
+        "reloader",
+        "trust-manager",
+        "headlamp",
+        "headlamp-k8s/plugins",
+        "rancher/mirrored-coredns-coredns"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -174,7 +171,22 @@
         "pin",
         "digest"
       ],
-      "groupName": "data and backups"
+      "groupName": "low-risk infrastructure"
+    },
+    {
+      "matchDepNames": [
+        "rancher/mirrored-library-traefik",
+        "tailscale/tailscale",
+        "cloudflare/cloudflared",
+        "maxlerebourg/crowdsec-bouncer-traefik-plugin"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "ingress"
     },
     {
       "matchFileNames": [
@@ -193,8 +205,9 @@
       "groupName": "observability"
     },
     {
+      "description": "Group routine app changes by the directory under src/k8s/apps, including overlays.",
       "matchFileNames": [
-        "src/k8s/apps/**"
+        "src/k8s/apps/*/**"
       ],
       "matchUpdateTypes": [
         "minor",
@@ -202,10 +215,10 @@
         "pin",
         "digest"
       ],
-      "groupName": "applications"
+      "groupName": "app {{lookup (split packageFile '/') 3}}"
     },
     {
-      "description": "Keep shared database runtime and dump-helper images together across consumers.",
+      "description": "Update each shared database or backup image independently across all consumers.",
       "matchDatasources": [
         "docker"
       ],
@@ -214,19 +227,60 @@
         "mariadb",
         "ghcr.io/k8up-io/k8up"
       ],
+      "groupName": null
+    },
+    {
+      "matchDepNames": [
+        "zitadel",
+        "ghcr.io/zitadel/zitadel",
+        "ghcr.io/zitadel/zitadel-login"
+      ],
       "matchUpdateTypes": [
         "minor",
         "patch",
         "pin",
         "digest"
       ],
-      "groupName": "data and backups"
+      "groupName": "ZITADEL"
     },
     {
-      "matchUpdateTypes": [
-        "major"
+      "matchDepNames": [
+        "seaweedfs-operator",
+        "chrislusf/seaweedfs"
       ],
-      "groupName": null
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "SeaweedFS"
+    },
+    {
+      "matchDepNames": [
+        "openbao",
+        "quay.io/openbao/openbao"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "OpenBao"
+    },
+    {
+      "matchDepNames": [
+        "dex",
+        "ghcr.io/dexidp/dex"
+      ],
+      "matchUpdateTypes": [
+        "minor",
+        "patch",
+        "pin",
+        "digest"
+      ],
+      "groupName": "Dex"
     },
     {
       "description": "Keep paired components together even for major upgrades.",
@@ -260,34 +314,25 @@
       "groupName": "ZITADEL major upgrades"
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
       "matchPackageNames": [
         "mariadb-operator",
         "mariadb-operator-crds"
       ],
-      "groupName": "MariaDB operator major upgrades"
+      "groupName": "MariaDB operator"
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
       "matchPackageNames": [
         "psmdb-operator",
         "psmdb-operator-crds"
       ],
-      "groupName": "Percona MongoDB operator major upgrades"
+      "groupName": "Percona MongoDB operator"
     },
     {
-      "matchUpdateTypes": [
-        "major"
-      ],
       "matchPackageNames": [
         "kubeblocks",
         "https://github.com/apecloud/kubeblocks.git"
       ],
-      "groupName": "KubeBlocks operator major upgrades"
+      "groupName": "KubeBlocks operator"
     }
   ]
 }
