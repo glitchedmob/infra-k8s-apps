@@ -100,7 +100,7 @@ spec:
               cpu: 500m
               memory: 256Mi
         - name: coredns
-          image: rancher/mirrored-coredns-coredns:1.14.6
+          image: rancher/mirrored-coredns-coredns:1.15.0
           args:
             - -conf
             - /etc/coredns/Corefile
