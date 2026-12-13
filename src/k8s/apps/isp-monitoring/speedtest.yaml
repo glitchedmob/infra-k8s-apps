@@ -48,8 +48,9 @@ spec:
               value: sqlite
             - name: PUBLIC_DASHBOARD
               value: "false"
+            # Tracker uses DISPLAY_TIMEZONE. Avoid both clusters' UTC backup windows year-round.
             - name: SPEEDTEST_SCHEDULE
-              value: "0 */12 * * *"
+              value: "45 10,22 * * *"
             - name: PRUNE_RESULTS_OLDER_THAN
               value: "90"
           volumeMounts:
