@@ -5,7 +5,5 @@ resources:
   - namespace.yaml
   - deployment.yaml
   - service.yaml
-  - middleware-https-redirect.yaml
-  - ingress.yaml
   - ../../platform/services/https-redirect-base
   - httproute.yaml
