@@ -60,6 +60,14 @@ spec:
           chunksCache:
             allocatedMemory: 512
             defaultValidity: 168h
+          resultsCache:
+            allocatedMemory: 1024
+            resources:
+              requests:
+                cpu: 500m
+                memory: 320Mi
+              limits:
+                memory: 1229Mi
           singleBinary:
             replicas: 3
             persistence:
