@@ -112,6 +112,8 @@ spec:
           grafana:
             enabled: true
             replicas: 2
+            admin:
+              existingSecret: grafana-admin
             serviceMonitor:
               metricRelabelings:
                 - sourceLabels: [__name__]

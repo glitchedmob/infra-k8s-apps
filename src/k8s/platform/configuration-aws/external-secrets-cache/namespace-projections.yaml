@@ -25,6 +25,26 @@ spec:
 apiVersion: external-secrets.io/v1
 kind: ExternalSecret
 metadata:
+  name: grafana-admin-secrets
+  namespace: external-secrets
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  refreshInterval: 1h
+  secretStoreRef:
+    kind: SecretStore
+    name: cache-k8s
+  target:
+    name: grafana-admin-secrets
+  data:
+    - secretKey: grafanaAdminPassword
+      remoteRef:
+        key: ssm-cache
+        property: grafanaAdminPassword
+---
+apiVersion: external-secrets.io/v1
+kind: ExternalSecret
+metadata:
   name: isp-monitoring-secrets
   namespace: external-secrets
   annotations:
