@@ -53,6 +53,10 @@ spec:
   target:
     name: grafana-secrets
   data:
+    - secretKey: grafanaAdminPassword
+      remoteRef:
+        key: ssm-cache
+        property: grafanaAdminPassword
     - secretKey: grafanaClientSecret
       remoteRef:
         key: ssm-cache
