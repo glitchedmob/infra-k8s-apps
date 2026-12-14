@@ -3,6 +3,7 @@ kind: Kustomization
 resources:
   - cluster.yaml
   - externalsecret.yaml
+  - externalsecret-admin.yaml
   - middleware-https-redirect.yaml
   - certificate.yaml
   - ingress.yaml
