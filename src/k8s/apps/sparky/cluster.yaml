@@ -6,6 +6,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "-1"
 spec:
   instances: 2
+  primaryUpdateMethod: switchover
   imageName: ghcr.io/cloudnative-pg/postgresql:18.7-system-trixie
   bootstrap:
     initdb:
