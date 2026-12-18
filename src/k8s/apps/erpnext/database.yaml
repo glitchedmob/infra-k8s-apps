@@ -6,7 +6,7 @@ metadata:
     argocd.argoproj.io/sync-wave: "-2"
     argocd.argoproj.io/sync-options: Prune=confirm
 spec:
-  image: mariadb:11.8.10
+  image: mariadb:13.1.2
   replicas: 2
   rootPasswordSecretKeyRef:
     name: erpnext-database
