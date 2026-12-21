@@ -16,10 +16,6 @@ if ! jq -e --slurpfile desired /settings/settings.json '
   exit 1
 fi
 
-# Socket.IO validates the pod-local Gunicorn address before it starts.
-bench set-config -g webserver_host 127.0.0.1
-bench set-config -gp webserver_port 8000
-
 # Native document import handles Frappe Password fields and their encryption.
 if ! bench --site "$SITE_NAME" import-doc /settings/social-login.json >/dev/null 2>&1; then
   echo "Failed to import ERPNext login settings." >&2
