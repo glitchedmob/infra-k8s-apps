@@ -29,6 +29,7 @@ configMapGenerator:
       - config.env
   - name: erpnext-bootstrap
     files:
+      - config.json
       - configure.sh
       - settings.sql
   - name: erpnext-redis-overrides

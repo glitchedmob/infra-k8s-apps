@@ -194,6 +194,10 @@ spec:
               mountPath: /home/frappe/frappe-bench/sites
             - name: logs
               mountPath: /home/frappe/frappe-bench/logs
+            - name: bootstrap
+              mountPath: /home/frappe/frappe-bench/config.json
+              subPath: config.json
+              readOnly: true
       volumes:
         - name: sites
           persistentVolumeClaim:
