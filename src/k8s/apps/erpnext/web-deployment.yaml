@@ -128,6 +128,8 @@ spec:
               value: "on"
             - name: UPSTREAM_REAL_IP_HEADER
               value: X-Forwarded-For
+            - name: TRUST_UPSTREAM_FORWARDED_PROTO
+              value: "on"
             - name: PROXY_READ_TIMEOUT
               value: "120"
             - name: CLIENT_MAX_BODY_SIZE
