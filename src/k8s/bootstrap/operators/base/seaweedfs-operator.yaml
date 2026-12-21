@@ -10,7 +10,7 @@ spec:
   source:
     chart: seaweedfs-operator
     repoURL: https://seaweedfs.github.io/seaweedfs-operator/
-    targetRevision: 0.2.2
+    targetRevision: 0.2.3
     helm:
       valuesObject:
         watchNamespaces:
