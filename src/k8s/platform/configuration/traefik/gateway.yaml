@@ -1,0 +1,66 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: Gateway
+metadata:
+  name: traefik
+  namespace: kube-system
+  annotations:
+    cert-manager.io/cluster-issuer: letsencrypt-prod
+spec:
+  gatewayClassName: traefik
+  # Use Traefik's entrypoint ports. Only the named namespace can attach to each host.
+  listeners:
+    - name: hello-nginx-web
+      hostname: hello-nginx.levizitting.com
+      port: 8000
+      protocol: HTTP
+      allowedRoutes: &hello-nginx
+        kinds:
+          - kind: HTTPRoute
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: hello-nginx
+    - name: hello-nginx-websecure
+      hostname: hello-nginx.levizitting.com
+      port: 8443
+      protocol: HTTPS
+      tls: &hello-nginx-tls
+        mode: Terminate
+        certificateRefs:
+          - name: hello-nginx-tls
+      allowedRoutes: *hello-nginx
+    - name: hello-nginx-cloudflared
+      hostname: hello-nginx.levizitting.com
+      port: 9443
+      protocol: HTTPS
+      tls: *hello-nginx-tls
+      allowedRoutes: *hello-nginx
+
+    - name: test-service-web
+      hostname: test-service.levizitting.com
+      port: 8000
+      protocol: HTTP
+      allowedRoutes: &test-service
+        kinds:
+          - kind: HTTPRoute
+        namespaces:
+          from: Selector
+          selector:
+            matchLabels:
+              kubernetes.io/metadata.name: test-service
+    - name: test-service-websecure
+      hostname: test-service.levizitting.com
+      port: 8443
+      protocol: HTTPS
+      tls: &test-service-tls
+        mode: Terminate
+        certificateRefs:
+          - name: test-service-tls
+      allowedRoutes: *test-service
+    - name: test-service-cloudflared
+      hostname: test-service.levizitting.com
+      port: 9443
+      protocol: HTTPS
+      tls: *test-service-tls
+      allowedRoutes: *test-service

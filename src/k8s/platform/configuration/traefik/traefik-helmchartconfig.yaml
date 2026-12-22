@@ -269,9 +269,27 @@ spec:
         transport:
           respondingTimeouts:
             idleTimeout: 0
+    # Helm manages GatewayClass and RBAC, not the default catch-all Gateway.
+    gatewayClass:
+      enabled: true
+      name: traefik
+    gateway:
+      enabled: false
     providers:
       kubernetesCRD:
         allowCrossNamespace: true
+      kubernetesGateway:
+        enabled: true
+        gateways:
+          - name: traefik
+            namespace: kube-system
+        namespaces:
+          - kube-system
+          - hello-nginx
+          - test-service
+        # App routes may not reference internal services such as api@internal.
+        crossProviderNamespaces:
+          - kube-system
     tracing:
       otlp:
         enabled: true
