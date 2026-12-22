@@ -37,6 +37,10 @@ spec:
                 matchLabels:
                   app.kubernetes.io/name: headlamp
 
+          clusterRoleBinding:
+            create: true
+            clusterRoleName: cluster-admin
+
           config:
             inCluster: true
             inClusterContextName: "lz-k3s"
