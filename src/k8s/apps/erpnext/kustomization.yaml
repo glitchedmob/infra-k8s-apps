@@ -43,7 +43,7 @@ generatorOptions:
     argocd.argoproj.io/sync-wave: "-3"
 images:
   - name: frappe/erpnext
-    newTag: v16.64.0
+    newTag: v16.64.1
 patches:
   - path: backup-patch.yaml
     target:
