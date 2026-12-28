@@ -77,7 +77,7 @@ spec:
       volumes:
         - name: data
           emptyDir:
-            sizeLimit: 2Gi
+            sizeLimit: 4Gi
         - name: objstore-config
           secret:
             secretName: thanos-objstore-config
