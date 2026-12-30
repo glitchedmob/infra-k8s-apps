@@ -30,7 +30,7 @@ spec:
           type: RuntimeDefault
       containers:
         - name: mcphub
-          image: docker.io/samanhappy/mcphub:1.4.2@sha256:d89d54058a66fdf72233a83c2e0ac6202096a2d3e50c8bae12f53ac9875d3922
+          image: docker.io/samanhappy/mcphub:1.4.4@sha256:ddd761da053afc783160f7dc380a4743c66daa799dd1fa41d81429e6245d1d1e
           imagePullPolicy: IfNotPresent
           workingDir: /app
           command:
